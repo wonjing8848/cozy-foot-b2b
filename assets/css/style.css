@@ -130,6 +130,10 @@ small { font-size: 0.8rem; }
 .hero-trust .stat strong { font-family: var(--f-mono); font-size: 1.8rem; color: var(--c-ink); font-weight: 500; letter-spacing: -0.02em; }
 .hero-trust .stat span { font-size: 0.78rem; color: var(--c-muted); }
 
+.hero-certs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--c-line); }
+.hero-certs .certs-label { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-muted); margin-right: 4px; }
+.hero-certs .cert-pill { display: inline-block; font-size: 0.72rem; font-weight: 500; color: var(--c-pine); background: var(--c-cream); border: 1px solid var(--c-line); padding: 4px 10px; border-radius: 999px; }
+
 .hero-visual { position: relative; aspect-ratio: 4/3; border-radius: var(--rad-lg); overflow: hidden; box-shadow: 0 30px 80px -20px rgba(31,72,66,.25); }
 .hero-visual img { width: 100%; height: 100%; object-fit: cover; }
 .hero-visual .floating {
