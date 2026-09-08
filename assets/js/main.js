@@ -66,6 +66,25 @@
     });
   }
 
+  // --- WhatsApp click tracking (Meta Pixel Contact + GA4 contact) ---
+  // Event delegation: catches all wa.me links (sticky CTA, FAB, hero CTAs, etc.)
+  document.addEventListener('click', function(e) {
+    const link = e.target.closest && e.target.closest('a[href*="wa.me"]');
+    if (!link) return;
+    if (typeof fbq === 'function') {
+      fbq('track', 'Contact', {
+        content_name: 'WhatsApp Click',
+        content_category: 'B2B Contact'
+      });
+    }
+    if (typeof gtag === 'function') {
+      gtag('event', 'contact', {
+        event_category: 'B2B Contact',
+        event_label: 'WhatsApp Click'
+      });
+    }
+  });
+
   // --- Auto-select service/product from URL query string (e.g. ?service=oem&product=memory) ---
   const params = new URLSearchParams(window.location.search);
   const svc = params.get('service');

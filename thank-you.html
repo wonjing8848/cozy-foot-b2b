@@ -147,14 +147,22 @@
 
   <script src="assets/js/main.js"></script>
 
-  <!-- Meta Pixel Lead conversion (fires when user lands on thank-you after submit) -->
+  <!-- Meta Pixel + GA4 Lead conversion (fires when user lands on thank-you after submit) -->
   <script>
   // Only fire if user came from quote form (avoid double counting direct visits)
   if (document.referrer.includes('/quote') || sessionStorage.getItem('cf_lead_fired') !== '1') {
-    fbq('track', 'Lead', {
-      content_name: 'Quote Request Completed',
-      content_category: 'B2B Inquiry'
-    });
+    if (typeof fbq === 'function') {
+      fbq('track', 'Lead', {
+        content_name: 'Quote Request Completed',
+        content_category: 'B2B Inquiry'
+      });
+    }
+    if (typeof gtag === 'function') {
+      gtag('event', 'generate_lead', {
+        event_category: 'B2B Inquiry',
+        event_label: 'Quote Request Completed'
+      });
+    }
     sessionStorage.setItem('cf_lead_fired', '1');
   }
   </script>

@@ -346,8 +346,14 @@
             content_name: 'Quote Request',
             content_category: 'B2B Inquiry'
           });
-          try { sessionStorage.setItem('cf_lead_fired', '1'); } catch (e) {}
         }
+        if (typeof gtag === 'function') {
+          gtag('event', 'generate_lead', {
+            event_category: 'B2B Inquiry',
+            event_label: 'Quote Request Submitted'
+          });
+        }
+        try { sessionStorage.setItem('cf_lead_fired', '1'); } catch (e) {}
       });
     })();
   </script>
