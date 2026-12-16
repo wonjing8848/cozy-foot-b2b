@@ -25,6 +25,27 @@
     });
   });
 
+  // --- Mobile navigation ---
+  const menuToggle = document.querySelector('.nav-menu-toggle');
+  const mobileNav = document.querySelector('.mobile-nav');
+  if (menuToggle && mobileNav) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+      const isSpanish = document.documentElement.lang.toLowerCase().startsWith('es');
+      menuToggle.setAttribute('aria-label', isOpen
+        ? (isSpanish ? 'Abrir navegación' : 'Open navigation')
+        : (isSpanish ? 'Cerrar navegación' : 'Close navigation'));
+      mobileNav.classList.toggle('is-open', !isOpen);
+    });
+    mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      const isSpanish = document.documentElement.lang.toLowerCase().startsWith('es');
+      menuToggle.setAttribute('aria-label', isSpanish ? 'Abrir navegación' : 'Open navigation');
+      mobileNav.classList.remove('is-open');
+    }));
+  }
+
   // --- Header shadow on scroll ---
   const nav = document.querySelector('.nav-wrap');
   if (nav) {

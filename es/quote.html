@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <meta charset="UTF-8" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3F9ZRW98D2"></script>
   <script>
@@ -37,8 +38,8 @@
   <!-- End Meta Pixel Code -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Solicitar Cotización | OEM de Pantuflas | Cozy Foot</title>
-  <meta name="description" content="Solicite una cotización de fabricación personalizada para su marca. Respuesta en 24h, muestras gratis para pedidos por volumen y opciones de envío DDP mundial." />
+  <title>Inicie su Proyecto de Pantuflas | Cotización para Marcas Boutique y DTC | Cozy Foot</title>
+  <meta name="description" content="Comparta la dirección de producto, cantidad, mercado de destino y fechas para un proyecto de pantuflas personalizadas. Pensado para marcas boutique, de hogar, lifestyle y regalos." />
 
   <link rel="alternate" hreflang="en" href="https://cozy-foot.com/quote" />
   <link rel="alternate" hreflang="es" href="https://cozy-foot.com/es/quote" />
@@ -46,8 +47,8 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://cozy-foot.com/es/quote" />
-  <meta property="og:title" content="Solicitar Cotización | OEM de Pantuflas | Cozy Foot" />
-  <meta property="og:description" content="Comience su proyecto de pantuflas hoy. Precios directos de fábrica y orientación experta de manufactura en menos de 24 horas." />
+  <meta property="og:title" content="Inicie su Proyecto de Pantuflas | Cotización para Marcas Boutique y DTC | Cozy Foot" />
+  <meta property="og:description" content="Comparta la dirección de producto, cantidad, mercado de destino y fechas para un proyecto de pantuflas personalizadas." />
   <meta property="og:image" content="https://cozy-foot.com/assets/images/workshop-panorama.webp" />
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/brand/favicon-32x32.png">
@@ -132,9 +133,20 @@
           <a href="../quote.html">EN</a> | <strong>ES</strong>
         </div>
         <a href="mailto:info@cozy-foot.com" class="btn btn-outline btn-sm">Email</a>
+        <button class="nav-menu-toggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir navegación">
+          <span></span><span></span>
+        </button>
       </div>
-
     </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil">
+      <a href="index.html">Inicio</a>
+      <a href="wholesale.html">Mayoreo</a>
+      <a href="about.html">Nosotros</a>
+      <a href="index.html#capabilities">Capacidades</a>
+      <a href="seasonal.html">Temporada</a>
+      <a href="index.html#process">Proceso</a>
+      <a href="quote.html">Obtener cotización</a>
+    </nav>
   </header>
 
   <div class="container crumbs">
@@ -143,9 +155,9 @@
 
   <main class="container">
     <div style="max-width:820px; margin-bottom:32px;">
-      <div class="eyebrow">Paso 1 de 1 · toma aproximadamente 2 minutos</div>
-      <h1 style="margin:10px 0 14px;">Cuéntenos sobre su <span style="font-style:italic; color:var(--c-coral);">proyecto</span>.</h1>
-      <p style="color:var(--c-ink-soft); font-size:1.05rem; max-width:680px;">Cuanto más sepamos, más precisa será su cotización. Le responderemos en 24 horas. Todos los campos son confidenciales.</p>
+      <div class="eyebrow">Para marcas boutique y DTC de hogar, lifestyle y regalos · toma aproximadamente 2 minutos</div>
+      <h1 style="margin:10px 0 14px;">Planifique su proyecto de pantuflas en <span style="font-style:italic; color:var(--c-coral);">un solo briefing</span>.</h1>
+      <p style="color:var(--c-ink-soft); font-size:1.05rem; max-width:680px;">Comparta la dirección del producto, la cantidad estimada, el mercado y las fechas. Usaremos el briefing para definir la ruta correcta de muestra, empaque y cotización.</p>
     </div>
 
     <div class="form-layout">
@@ -174,18 +186,58 @@
             </div>
           </div>
 
+          <div class="form-row">
+            <div class="field">
+              <label>Tipo de proyecto <span class="req">*</span></label>
+              <select name="project_type" required>
+                <option value="">Elija una opción</option>
+                <option>Fabricación OEM</option>
+                <option>ODM y diseño</option>
+                <option>Marca blanca</option>
+                <option>Sets de regalo / corporativos</option>
+                <option>Programa retail / FBA</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Cantidad estimada <span class="req">*</span></label>
+              <select name="quantity" required>
+                <option value="">Elija una opción</option>
+                <option>200–499 pares</option>
+                <option>500–999 pares</option>
+                <option>1,000–4,999 pares</option>
+                <option>5,000+ pares</option>
+                <option>Aún no estoy seguro/a</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label>Mercado de destino <span class="req">*</span></label>
+              <select name="destination" required>
+                <option value="">Elija una opción</option>
+                <option>Estados Unidos</option>
+                <option>Canadá</option>
+                <option>Otro mercado de Norteamérica</option>
+                <option>Otro mercado</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Fecha objetivo de entrega</label>
+              <input type="text" name="delivery_date" placeholder="ej. septiembre de 2027">
+            </div>
+          </div>
+
           <div class="form-row single">
             <label>¿Qué necesita? <span class="req">*</span></label>
-            <textarea name="message" required placeholder="Cuéntenos sobre su proyecto — cantidad, materiales, personalización, precio objetivo, plazos. Cuanto más comparta, más precisa será nuestra cotización." style="min-height:100px;"></textarea>
+            <textarea name="message" required placeholder="Comparta su diseño, materiales, logo, necesidades de empaque, precio objetivo o fechas. Puede adjuntar una referencia visual." style="min-height:120px;"></textarea>
           </div>
 
           <!-- Nota de privacidad (consentimiento implícito al enviar) -->
           <p style="margin:8px 0 0; font-size:0.78rem; color:var(--c-muted); line-height:1.5;">Al enviar, acepta ser contactado por Cozy Foot sobre su proyecto. No compartimos su información con terceros.</p>
-            </label>
-          </div>
 
-          <button type="submit" class="btn btn-coral form-submit">Get My Quote →</button>
-          <p style="text-align:center; font-size:0.82rem; color:var(--c-muted); margin:14px 0 0;">Respuesta promedio 4.2 horas durante horario comercial GMT+8.</p>
+          <button type="submit" class="btn btn-coral form-submit">Obtener mi MOQ y plan de muestra →</button>
+          <p style="text-align:center; font-size:0.82rem; color:var(--c-muted); margin:14px 0 0;">Comparta un boceto, logo o imagen de referencia si la tiene. Le indicaremos el siguiente paso práctico.</p>
 
           <div class="quick-contact">
             <span>¿Prefiere chatear?</span>
@@ -209,19 +261,19 @@
           <h3>¿Qué pasa después?</h3>
           <div class="ic-row">
             <div class="ic">📧</div>
-            <div><strong>En 24 horas</strong><br><span>Email de confirmación + mercaderista asignado</span></div>
+            <div><strong>Siguiente paso</strong><br><span>Revisamos su briefing y confirmamos la ruta correcta de muestra</span></div>
           </div>
           <div class="ic-row">
             <div class="ic">💬</div>
-            <div><strong>En 7 días</strong><br><span>Cotización detallada FOB + MOQ + tiempo de entrega</span></div>
+            <div><strong>Ruta del producto</strong><br><span>MOQ, muestra, empaque y opciones de entrega</span></div>
           </div>
           <div class="ic-row">
             <div class="ic">📦</div>
-            <div><strong>En 14 días</strong><br><span>Mockup de muestra (reembolsable en pedido 1K+)</span></div>
+            <div><strong>Para su marca</strong><br><span>Alineamos producto, diseño y empaque</span></div>
           </div>
           <div class="ic-row">
             <div class="ic">🤝</div>
-            <div><strong>En 21 días</strong><br><span>Muestra enviada + cronograma de producción</span></div>
+            <div><strong>Lista para conversar</strong><br><span>Use el email o WhatsApp para completar el briefing</span></div>
           </div>
         </div>
 
@@ -278,7 +330,7 @@
 
   <a href="quote.html" class="sticky-cta">
     <span class="icon">📝</span>
-    <span>Get My Quote</span>
+    <span>Obtener cotización</span>
   </a>
 
   <!-- WhatsApp Floating Action Button -->

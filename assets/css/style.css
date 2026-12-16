@@ -91,7 +91,84 @@ small { font-size: 0.8rem; }
 .nav-actions { display: flex; align-items: center; gap: 12px; }
 .icon-btn { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; transition: background .2s; }
 .icon-btn:hover { background: var(--c-cream-deep); }
-@media (max-width: 880px) { .nav-links { display: none; } }
+.nav-menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--c-line); border-radius: 50%; background: var(--c-paper); align-items: center; justify-content: center; flex-direction: column; gap: 5px; }
+.nav-menu-toggle span { display: block; width: 17px; height: 1.5px; background: var(--c-ink); transition: transform .2s, opacity .2s; }
+.nav-menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
+.nav-menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+.mobile-nav { display: none; }
+@media (max-width: 1100px) {
+  .nav { padding-top: 12px; padding-bottom: 12px; }
+  .brand { min-width: 0; }
+  .nav-links { display: none; }
+  .nav-actions .btn { display: none; }
+  .nav-menu-toggle { display: flex; }
+  .mobile-nav { padding: 0 20px 16px; border-top: 1px solid var(--c-line); background: rgba(250,246,240,.98); }
+  .mobile-nav.is-open { display: grid; gap: 2px; }
+  .mobile-nav a { min-height: 44px; display: flex; align-items: center; padding: 10px 2px; border-bottom: 1px solid var(--c-line); font-size: .95rem; }
+  .mobile-nav a:last-child { border-bottom: 0; color: var(--c-coral); font-weight: 600; }
+}
+@media (max-width: 520px) {
+  .announce { font-size: .72rem; line-height: 1.35; padding: 8px 14px; }
+  .brand { gap: 8px; font-size: 1.15rem; white-space: nowrap; }
+  .brand-mark { width: 32px; height: 32px; }
+  .brand .tag { display: none; }
+  .lang-switch { margin-right: 0; font-size: .72rem; }
+  .nav { gap: 10px; }
+  .hero { padding-top: 38px; }
+  .hero h1 { font-size: clamp(2.25rem, 11vw, 3rem); }
+  .hero-cta .btn { width: 100%; }
+  .hero-badges { gap: 10px 14px; }
+  .hero-trust { gap: 16px 12px; }
+  .hero-visual .floating { padding: 9px 11px; font-size: .72rem; }
+  .hero-visual .floating .icon { width: 28px; height: 28px; }
+  .wa-fab { right: 16px; bottom: 18px; }
+  .sticky-cta { left: 16px; right: 16px; bottom: 16px; justify-content: center; }
+}
+
+/* Keep the form action area unobstructed by floating contact controls. */
+.quote-page .sticky-cta { display: none; }
+@media (max-width: 768px) {
+  .quote-page .wa-fab { display: none; }
+  .quote-page main { padding-bottom: 24px; }
+}
+
+/* About pages contain editorial inline grids; collapse them before they can overflow. */
+@media (max-width: 900px) {
+  .about-page .container > div[style*="grid-template-columns:1.4fr 1fr"],
+  .about-page .container > div[style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+  .about-page .container > div[style*="grid-template-columns:repeat(4, 1fr)"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .about-page .container > div[style*="grid-template-columns:repeat(3, 1fr)"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 1100px) {
+  .about-page .container > div[style*="grid-template-columns:1.4fr 1fr"],
+  .about-page .container > div[style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+}
+@media (max-width: 600px) {
+  .about-page .container > div[style*="grid-template-columns:1.4fr 1fr"],
+  .about-page .container > div[style*="grid-template-columns:1fr 1fr"],
+  .about-page .container > div[style*="grid-template-columns:repeat(4, 1fr)"],
+  .about-page .container > div[style*="grid-template-columns:repeat(3, 1fr)"] {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  .about-page .container [style*="display:flex"][style*="gap:12px"] {
+    flex-wrap: wrap;
+  }
+  .about-page .container [style*="position:sticky"] {
+    position: static !important;
+  }
+}
+
 
 /* ---------- Hero ---------- */
 .hero { padding: clamp(50px, 7vw, 100px) 0 clamp(60px, 8vw, 110px); position: relative; }
@@ -147,6 +224,22 @@ small { font-size: 0.8rem; }
 .hero-visual .f2 .icon { background: var(--c-coral); color: #fff; }
 
 @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } .hero-trust { grid-template-columns: repeat(2, 1fr); } }
+
+@media (max-width: 1100px) {
+  .nav-links { display: none; }
+  .nav-actions .btn { display: none; }
+  .nav-menu-toggle { display: flex; }
+  .mobile-nav { padding: 0 20px 16px; border-top: 1px solid var(--c-line); background: rgba(250,246,240,.98); }
+  .mobile-nav.is-open { display: grid; gap: 2px; }
+  .mobile-nav a { min-height: 44px; display: flex; align-items: center; padding: 10px 2px; border-bottom: 1px solid var(--c-line); font-size: .95rem; }
+  .mobile-nav a:last-child { border-bottom: 0; color: var(--c-coral); font-weight: 600; }
+}
+@media (max-width: 600px) {
+  .faq-grid { grid-template-columns: 1fr !important; }
+  .clients-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .cta-strip { overflow: hidden; }
+  .sticky-cta { display: none; }
+}
 
 /* ---------- Marquee / Trust strip ---------- */
 .marquee { background: var(--c-ink); color: var(--c-cream); padding: 16px 0; overflow: hidden; }
@@ -391,6 +484,19 @@ footer { background: var(--c-cream-deep); padding: clamp(50px, 6vw, 80px) 0 30px
 
 @media (max-width: 880px) { .form-layout { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } }
 
+@media (max-width: 600px) {
+  .container { padding-left: 16px; padding-right: 16px; }
+  .form-card, .aside-card { padding: 24px 18px; }
+  .form-submit { min-height: 56px; }
+  .quick-contact { gap: 8px; }
+  .quick-contact a { min-height: 44px; }
+  .form-checks { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
 /* ---------- Animations ---------- */
 
 /* === Sticky CTA Button === */
@@ -452,3 +558,9 @@ footer { background: var(--c-cream-deep); padding: clamp(50px, 6vw, 80px) 0 30px
 
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
+
+/* On narrow screens the in-page CTAs and mobile menu already provide clear contact actions. */
+@media (max-width: 600px) {
+  .sticky-cta,
+  .wa-fab { display: none !important; }
+}
