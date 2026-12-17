@@ -46,6 +46,16 @@
     }));
   }
 
+  // --- Close mobile navigation when returning to desktop width ---
+  const syncMobileNav = () => {
+    if (window.innerWidth > 1100 && menuToggle && mobileNav) {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      mobileNav.classList.remove('is-open');
+    }
+  };
+  window.addEventListener('resize', syncMobileNav, { passive: true });
+  syncMobileNav();
+
   // --- Header shadow on scroll ---
   const nav = document.querySelector('.nav-wrap');
   if (nav) {
